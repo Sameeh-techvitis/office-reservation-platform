@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Techvitis – My Reservations</title>
+  <link rel="stylesheet" href="style.css" /> <!-- loads global styles -->
+  <link rel="stylesheet" href="reservations.css" /> <!-- loads styles only for reservations page -->
+</head>
+<body>
+
+  <!-- NAVBAR (same as the one used in the calendar page) --> 
+  <header class="navbar">
+    <div class="navbar-left">
+      <img src="assets/techvitis-logo.png" alt="Techvitis" class="logo" />
+    </div>
+    <div class="navbar-right">
+      <div class="user-avatar" id="userAvatar">U</div>
+      <span class="user-name" id="userName">User</span>
+    </div>
+  </header>
+
+  <!-- NAV TABS (to go from the my reservations tab to the dashboard) -->
+  <nav class="tab-nav">
+    <a href="index.html" class="tab" id="tab-dashboard">Dashboard</a>
+    <span class="tab-divider">|</span>
+    <a href="reservations.html" class="tab active" id="tab-reservations">My Reservations</a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <div class="reservations-header">
+      <h1 class="reservations-title">My Reservations</h1>
+      <p class="reservations-subtitle">View and manage your upcoming workspace reservations</p>
+    </div>
+
+    <!-- FILTER TABS (filter buttons) -->
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="reserved">Reserved</button>
+      <button class="filter-btn" data-filter="cancelled">Cancelled</button>
+    </div>
+
+    <!-- RESERVATIONS LIST -->
+    <div class="reservations-list" id="reservationsList">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <!-- EMPTY STATE (shown if no reservations) -->
+    <div class="empty-state hidden" id="emptyState">
+      <div class="empty-icon">📅</div>
+      <p class="empty-title">No reservations found</p>
+      <p class="empty-sub">Head to the Dashboard to reserve a workspace</p>
+      <a href="index.html" class="btn-go-dashboard">Go to Dashboard</a>
+    </div>
+
+  </main>
+
+  <!-- CANCEL CONFIRMATION MODAL (pop-up when canelling) -->
+  <div class="modal-overlay hidden" id="cancelModalOverlay">
+    <div class="modal">
+      <button class="modal-close" id="cancelModalClose">&times;</button>
+      <h3 class="modal-title">Cancel Reservation</h3>
+      <p class="modal-date" id="cancelModalDate"></p>
+
+      <div class="cancel-warning"> <!-- warning box -->
+        <span class="warning-icon">⚠️</span>
+        <p>Are you sure you want to cancel this reservation? This action cannot be undone and the slot will be released.</p>
+      </div>
+
+      <div class="cancel-modal-btns">
+        <button class="btn-keep" id="btnKeep">Keep Reservation</button>
+        <button class="btn-cancel-confirm" id="btnCancelConfirm">Yes, Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="reservations.js"></script>
+</body>
+</html>

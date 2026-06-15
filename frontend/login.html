@@ -1,0 +1,77 @@
+html<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Techvitis – Login</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+
+  <div class="login-page">
+
+    <!-- LEFT PANEL -->
+    <div class="login-left">
+      <div class="login-left-content">
+        <img src="assets/techvitis-logo.png" alt="Techvitis" class="login-logo" />
+        <h1 class="login-welcome">Workspace<br/>Reservation</h1>
+        <p class="login-desc">Manage your office attendance,<br/>reserve your desk, and stay<br/>connected with your team.</p>
+
+        <div class="login-features">
+          <div class="feature-item">
+            <span class="feature-icon">📅</span>
+            <span class="feature-text">Reserve desks in advance</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">👥</span>
+            <span class="feature-text">See who's in the office</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="login-right">  <!-- interactive side where user logs in -->
+      <div class="login-card">
+
+        <img src="assets/techvitis-logo.png" alt="Techvitis" class="login-card-logo" />
+
+        <h2 class="login-card-title">Welcome back</h2>
+        <p class="login-card-sub">Sign in to access your workspace dashboard</p>
+
+        <!-- MICROSOFT SIGN IN BUTTON -->
+        <button class="btn-microsoft" id="btnMicrosoftLogin">
+          <svg class="ms-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21">
+            <rect x="1"  y="1"  width="9" height="9" fill="#f25022"/>
+            <rect x="11" y="1"  width="9" height="9" fill="#7fba00"/>
+            <rect x="1"  y="11" width="9" height="9" fill="#00a4ef"/>
+            <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+          </svg>
+          Sign in with Microsoft
+        </button>
+
+        <div class="login-divider">
+          <span>Techvitis employees only</span>
+        </div>
+
+        <p class="login-note">
+          By signing in you agree to Techvitis's workplace<br/>
+          reservation policy and terms of use.
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LOADING OVERLAY (shown during auth) -->
+  <div class="loading-overlay hidden" id="loadingOverlay">
+    <div class="loading-box">
+      <div class="loading-spinner"></div>
+      <p class="loading-text">Signing you in...</p>
+    </div>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>
